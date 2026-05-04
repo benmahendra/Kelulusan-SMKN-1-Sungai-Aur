@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Kelulusan - SMKN 1 Sungai Aur</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Canvas Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+
+        :root {
+            --primary-blue: #1e40af;
+            --primary-orange: #f97316;
+            --dark-blue: #1e3a8a;
+        }
+        body {
+            background-color: #f8fafc;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        .hero-pattern {
+            background-color: #1e40af;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill-opacity='0.1'%3E%3Cpath fill='%23ffffff' d='M50 50L100 0H0L50 50zm0 0L0 100h100L50 50z'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .card-shadow {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        #motherName {
+            text-transform: uppercase;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .btn-gradient {
+            background: linear-gradient(135deg, var(--primary-orange) 0%, #ea580c 100%);
+            transition: all 0.3s ease;
+        }
+
+        .btn-gradient:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(249, 115, 22, 0.4);
+        }
+
+        .quote-box {
+            border-left: 4px solid #f97316;
+            background: #fffaf0;
+        }
+
+        @media print {
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-white border-b-4 border-orange-500 shadow-sm no-print">
+        <div class="container mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-4">
+                <div class="w-12 h-12 bg-blue-800 rounded-lg flex items-center justify-center text-white shadow-lg">
+                    <i class="fas fa-school text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-800 text-blue-900 text-lg md:text-xl leading-none uppercase tracking-tight">SMK Negeri 1</h1>
+                    <p class="text-[10px] text-gray-500 font-bold tracking-[0.2em] uppercase">Sungai Aur</p>
+                </div>
+            </div>
+            <div class="text-right">
+                <p class="text-blue-900 font-extrabold text-[11px] uppercase tracking-wider bg-blue-50 px-3 py-1 rounded-full border border-blue-100">
+                    Tahun Pelajaran 2025/2026
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-pattern py-12 md:py-16 text-white no-print">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-extrabold mb-3 tracking-tight">Portal Kelulusan Digital</h2>
+            <p class="text-blue-100 text-sm md:text-base max-w-xl mx-auto opacity-90">Silakan verifikasi data Anda dengan memasukkan nama ibu kandung.</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 -mt-8 flex-grow relative z-10">
+        <div class="max-w-2xl mx-auto">
+            
+            <!-- Search Card -->
+            <div id="searchBox" class="bg-white p-8 md:p-10 rounded-3xl card-shadow border border-gray-100 mb-8 no-print">
+                <div class="space-y-6 mb-8">
+                    <div class="space-y-3">
+                        <label class="text-xs font-extrabold text-gray-600 uppercase tracking-widest flex items-center gap-2">
+                            <i class="fas fa-heart text-orange-500"></i> Nama Ibu Kandung
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none text-gray-400">
+                                <i class="fas fa-fingerprint"></i>
+                            </div>
+                            <input type="text" id="motherName" 
+                                class="block w-full pl-12 pr-5 py-5 bg-gray-50 border border-gray-200 rounded-2xl focus:ring-4 focus:ring-blue-100 focus:border-blue-800 transition-all outline-none text-gray-800 font-bold text-lg" 
+                                placeholder="CONTOH: MARWATI"
+                                oninput="this.value = this.value.toUpperCase()"
+                                onkeypress="if(event.key === 'Enter') checkStatus()">
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="checkStatus()" 
+                    class="w-full btn-gradient text-white font-extrabold py-5 rounded-2xl shadow-xl flex items-center justify-center text-lg gap-3 uppercase tracking-widest">
+                    <i class="fas fa-unlock-alt"></i> Cek Status Kelulusan
+                </button>
+            </div>
+
+            <!-- Result Area -->
+            <div id="resultArea" class="hidden mb-16"></div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white py-8 no-print border-t border-gray-100 mt-auto">
+        <div class="container mx-auto px-4 text-center">
+            <p class="font-extrabold uppercase tracking-widest text-[9px] text-gray-400">SMK Negeri 1 Sungai Aur</p>
+            <p class="text-[10px] text-gray-500 mt-1 font-bold italic tracking-wide">Prompt Design by <span class="text-orange-600 uppercase">Beni</span></p>
+            <p class="text-[9px] text-gray-300 mt-1">Portal Digital v3.1 • Angkatan 2026</p>
+        </div>
+    </footer>
+
+    <script>
+        const rawData = {"DATA KELULUSAN":[{"NO":1,"NAMA SISWA":"AFRI QIRANTA","NAMA IBU KANDUNG":"MARWATI","PROGRAM STUDI":"AGRIBISNIS PENGOLAHAN HASIL PERTANIAN","KETERANGAN":"LULUS"},{"NO":2,"NAMA SISWA":"AMD JAYADI","NAMA IBU KANDUNG":"AIDA RISTA","PROGRAM STUDI":"AGRIBISNIS PENGOLAHAN HASIL PERTANIAN","KETERANGAN":"LULUS"},{"NO":3,"NAMA SISWA":"JHON MARVA HERI","NAMA IBU KANDUNG":"JUNIARTI","PROGRAM STUDI":"AGRIBISNIS PENGOLAHAN HASIL PERTANIAN","KETERANGAN":"LULUS"},{"NO":4,"NAMA SISWA":"SALSABILA","NAMA IBU KANDUNG":"IBNIDAR","PROGRAM STUDI":"AGRIBISNIS PENGOLAHAN HASIL PERTANIAN","KETERANGAN":"LULUS"},{"NO":5,"NAMA SISWA":"SALSHA BILLA PUTRI","NAMA IBU KANDUNG":"PURIMA WITA","PROGRAM STUDI":"AGRIBISNIS PENGOLAHAN HASIL PERTANIAN","KETERANGAN":"LULUS"},{"NO":6,"NAMA SISWA":"SHINTHIA FHASYAH","NAMA IBU KANDUNG":"WINDA","PROGRAM STUDI":"AGRIBISNIS PENGOLAHAN HASIL PERTANIAN","KETERANGAN":"LULUS"},{"NO":7,"NAMA SISWA":"SUCI ANGRIANI","NAMA IBU KANDUNG":"NINA ANGGRIANI","PROGRAM STUDI":"AGRIBISNIS PENGOLAHAN HASIL PERTANIAN","KETERANGAN":"LULUS"},{"NO":8,"NAMA SISWA":"ABDI PRANAJAYA","NAMA IBU KANDUNG":"ERNA JUITA","PROGRAM STUDI":"DESAIN KOMUNIKASI VISUAL","KETERANGAN":"LULUS"},{"NO":9,"NAMA SISWA":"AHMAD CAPYAN","NAMA IBU KANDUNG":"ERLIS","PROGRAM STUDI":"DESAIN KOMUNIKASI VISUAL","KETERANGAN":"LULUS"},{"NO":10,"NAMA SISWA":"ALFI SAHRIN","NAMA IBU KANDUNG":"ELIDA","PROGRAM STUDI":"DESAIN KOMUNIKASI VISUAL","KETERANGAN":"LULUS"},{"NO":11,"NAMA SISWA":"DIAN FAUZIAH","NAMA IBU KANDUNG":"MARHAMAH","PROGRAM STUDI":"DESAIN KOMUNIKASI VISUAL","KETERANGAN":"LULUS"},{"NO":12,"NAMA SISWA":"DIAN LESTARI","NAMA IBU KANDUNG":"ENDRA WIDA","PROGRAM STUDI":"DESAIN KOMUNIKASI VISUAL","KETERANGAN":"LULUS"},{"NO":13,"NAMA SISWA":"HAFIZA PUTRI","NAMA IBU KANDUNG":"ULYA","PROGRAM STUDI":"DESAIN KOMUNIKASI VISUAL","KETERANGAN":"LULUS"},{"NO":14,"NAMA SISWA":"MULIA HAMDI","NAMA IBU KANDUNG":"ALM KASMINA","PROGRAM STUDI":"DESAIN KOMUNIKASI VISUAL","KETERANGAN":"LULUS"},{"NO":15,"NAMA SISWA":"PENI","NAMA IBU KANDUNG":"NIRMA WANIS","PROGRAM STUDI":"DESAIN KOMUNIKASI VISUAL","KETERANGAN":"LULUS"},{"NO":16,"NAMA SISWA":"RAMEL DANU AL HIPSI","NAMA IBU KANDUNG":"ROSDIANA","PROGRAM STUDI":"DESAIN KOMUNIKASI VISUAL","KETERANGAN":"LULUS"},{"NO":17,"NAMA SISWA":"YUHANNES ARPANDI","NAMA IBU KANDUNG":"YENNI SUMARNI","PROGRAM STUDI":"DESAIN KOMUNIKASI VISUAL","KETERANGAN":"LULUS"},{"NO":18,"NAMA SISWA":"ZAHRA DIA NITA","NAMA IBU KANDUNG":"LISWARNI","PROGRAM STUDI":"DESAIN KOMUNIKASI VISUAL","KETERANGAN":"LULUS"},{"NO":19,"NAMA SISWA":"ABDUL GANI","NAMA IBU KANDUNG":"YESNITA","PROGRAM STUDI":"TEKNIK SEPEDA MOTOR","KETERANGAN":"LULUS"},{"NO":20,"NAMA SISWA":"AFRIANSYAH SYAHPUTRA","NAMA IBU KANDUNG":"NIHAYAH","PROGRAM STUDI":"TEKNIK SEPEDA MOTOR","KETERANGAN":"LULUS"},{"NO":21,"NAMA SISWA":"AHMAD ALWI","NAMA IBU KANDUNG":"SAFRINA","PROGRAM STUDI":"TEKNIK SEPEDA MOTOR","KETERANGAN":"LULUS"},{"NO":22,"NAMA SISWA":"AHNAF RAFAEL","NAMA IBU KANDUNG":"HERMITA","PROGRAM STUDI":"TEKNIK SEPEDA MOTOR","KETERANGAN":"LULUS"},{"NO":23,"NAMA SISWA":"ALWI FAI","NAMA IBU KANDUNG":"IRHAMNI","PROGRAM STUDI":"TEKNIK SEPEDA MOTOR","KETERANGAN":"LULUS"},{"NO":24,"NAMA SISWA":"ARSADIL","NAMA IBU KANDUNG":"ISMAWATI","PROGRAM STUDI":"TEKNIK SEPEDA MOTOR","KETERANGAN":"LULUS"},{"NO":25,"NAMA SISWA":"BOY IHZANDI","NAMA IBU KANDUNG":"YUNIS","PROGRAM STUDI":"TEKNIK SEPEDA MOTOR","KETERANGAN":"LULUS"},{"NO":26,"NAMA SISWA":"FAUZI","NAMA IBU KANDUNG":"HAMIDA","PROGRAM STUDI":"TEKNIK SEPEDA MOTOR","KETERANGAN":"LULUS"},{"NO":27,"NAMA SISWA":"GAZA PELANI","NAMA IBU KANDUNG":"YUSNELI","PROGRAM STUDI":"TEKNIK SEPEDA MOTOR","KETERANGAN":"LULUS"},{"NO":28,"NAMA SISWA":"HAIDIL","NAMA IBU KANDUNG":"MARNI","PROGRAM STUDI":"TEKNIK SEPEDA MOTOR","KETERANGAN":"LULUS"},{"NO":29,"NAMA SISWA":"HASNIL ADLA","NAMA IBU KANDUNG":"NILHAYANA","PROGRAM STUDI":"TEKNIK SEPEDA MOTOR","KETERANGAN":"LULUS"},{"NO":30,"NAMA SISWA":"IHCSANUL FIKRI","NAMA IBU KANDUNG":"ERTAWANIS","PROGRAM STUDI":"TEKNIK SEPEDA MOTOR","KETERANGAN":"LULUS"},{"NO":31,"NAMA SISWA":"JAGAT SATRIA","NAMA IBU KANDUNG":"RUKIMAH","PROGRAM STUDI":"TEKNIK SEPEDA MOTOR","KETERANGAN":"LULUS"},{"NO":32,"NAMA SISWA":"LANA SUHADA","NAMA IBU KANDUNG":"WISRA","PROGRAM STUDI":"TEKNIK SEPEDA MOTOR","KETERANGAN":"LULUS"},{"NO":33,"NAMA SISWA":"MAIDIA ERLANGGA PUTRA","NAMA IBU KANDUNG":"GUSMAWATI","PROGRAM STUDI":"TEKNIK SEPEDA MOTOR","KETERANGAN":"LULUS"},{"NO":34,"NAMA SISWA":"MUHAMMAD ILHAM","NAMA IBU KANDUNG":"NURMAWATI","PROGRAM STUDI":"TEKNIK SEPEDA MOTOR","KETERANGAN":"LULUS"},{"NO":35,"NAMA SISWA":"NOVENDRA","NAMA IBU KANDUNG":"NIFDAWATI","PROGRAM STUDI":"TEKNIK SEPEDA MOTOR","KETERANGAN":"LULUS"},{"NO":36,"NAMA SISWA":"RIDWAN","NAMA IBU KANDUNG":"AIDA","PROGRAM STUDI":"TEKNIK SEPEDA MOTOR","KETERANGAN":"LULUS"},{"NO":37,"NAMA SISWA":"RIFKI ANDREAN","NAMA IBU KANDUNG":"MARLIS","PROGRAM STUDI":"TEKNIK SEPEDA MOTOR","KETERANGAN":"LULUS"},{"NO":38,"NAMA SISWA":"YUSRIZAL","NAMA IBU KANDUNG":"SITI HANIDA","PROGRAM STUDI":"TEKNIK SEPEDA MOTOR","KETERANGAN":"LULUS"},{"NO":39,"NAMA SISWA":"AFDOL WHYUDHA","NAMA IBU KANDUNG":"RANI HEFRIDANI","PROGRAM STUDI":"TEKNIK SEPEDA MOTOR","KETERANGAN":"LULUS"},{"NO":40,"NAMA SISWA":"AHMAD BASIR","NAMA IBU KANDUNG":"SIASNA","PROGRAM STUDI":"TEKNIK SEPEDA MOTOR","KETERANGAN":"LULUS"},{"NO":41,"NAMA SISWA":"ALI IMRAN MARTUA HASIBUAN","NAMA IBU KANDUNG":"EMMITA","PROGRAM STUDI":"TEKNIK SEPEDA MOTOR","KETERANGAN":"LULUS"},{"NO":42,"NAMA SISWA":"ANGGA DWI SAPUTRA","NAMA IBU KANDUNG":"YUNIARTI","PROGRAM STUDI":"TEKNIK SEPEDA MOTOR","KETERANGAN":"LULUS"},{"NO":43,"NAMA SISWA":"AULIA RAHMAN","NAMA IBU KANDUNG":"LENNI","PROGRAM STUDI":"TEKNIK SEPEDA MOTOR","KETERANGAN":"LULUS"},{"NO":44,"NAMA SISWA":"CANRA","NAMA IBU KANDUNG":"YULIDAR","PROGRAM STUDI":"TEKNIK SEPEDA MOTOR","KETERANGAN":"LULUS"},{"NO":45,"NAMA SISWA":"FAREL PRADANA","NAMA IBU KANDUNG":"NERDA WATI","PROGRAM STUDI":"TEKNIK SEPEDA MOTOR","KETERANGAN":"LULUS"},{"NO":46,"NAMA SISWA":"GUSRIAN","NAMA IBU KANDUNG":"NURMALIA","PROGRAM STUDI":"TEKNIK SEPEDA MOTOR","KETERANGAN":"LULUS"},{"NO":47,"NAMA SISWA":"HANAPI","NAMA IBU KANDUNG":"AFRIDA","PROGRAM STUDI":"TEKNIK SEPEDA MOTOR","KETERANGAN":"LULUS"},{"NO":48,"NAMA SISWA":"ISKANDAR MUDA","NAMA IBU KANDUNG":"NISMA YANTI","PROGRAM STUDI":"TEKNIK SEPEDA MOTOR","KETERANGAN":"LULUS"},{"NO":49,"NAMA SISWA":"KHOIRIL SAHADA","NAMA IBU KANDUNG":"NUR SANIAH","PROGRAM STUDI":"TEKNIK SEPEDA MOTOR","KETERANGAN":"LULUS"},{"NO":50,"NAMA SISWA":"MAHMUD FAUZI","NAMA IBU KANDUNG":"MASRIANI SIAGIAN","PROGRAM STUDI":"TEKNIK SEPEDA MOTOR","KETERANGAN":"LULUS"},{"NO":51,"NAMA SISWA":"MUHAMMAD ALDI","NAMA IBU KANDUNG":"SYAHNIARTI","PROGRAM STUDI":"TEKNIK SEPEDA MOTOR","KETERANGAN":"LULUS"},{"NO":52,"NAMA SISWA":"MUHAMMAD SULTAN AL-AKMAL","NAMA IBU KANDUNG":"JUMROH YANI SINAGA","PROGRAM STUDI":"TEKNIK SEPEDA MOTOR","KETERANGAN":"LULUS"},{"NO":53,"NAMA SISWA":"MUSTOFA","NAMA IBU KANDUNG":"ERLINA","PROGRAM STUDI":"TEKNIK SEPEDA MOTOR","KETERANGAN":"LULUS"},{"NO":54,"NAMA SISWA":"PUTRA RAMADHAN","NAMA IBU KANDUNG":"MAIDA","PROGRAM STUDI":"TEKNIK SEPEDA MOTOR","KETERANGAN":"LULUS"},{"NO":55,"NAMA SISWA":"RAIHAN PATA","NAMA IBU KANDUNG":"YASMA WATI","PROGRAM STUDI":"TEKNIK SEPEDA MOTOR","KETERANGAN":"LULUS"},{"NO":56,"NAMA SISWA":"RIDWAN SALIM","NAMA IBU KANDUNG":"ROSMA","PROGRAM STUDI":"TEKNIK SEPEDA MOTOR","KETERANGAN":"LULUS"},{"NO":57,"NAMA SISWA":"SEMBLES DEHRA","NAMA IBU KANDUNG":"YUSNI","PROGRAM STUDI":"TEKNIK SEPEDA MOTOR","KETERANGAN":"LULUS"},{"NO":58,"NAMA SISWA":"WILDANSAH","NAMA IBU KANDUNG":"DESNI WARTI","PROGRAM STUDI":"TEKNIK SEPEDA MOTOR","KETERANGAN":"LULUS"},{"NO":59,"NAMA SISWA":"YUDHA MAHENRA","NAMA IBU KANDUNG":"WARNITA","PROGRAM STUDI":"TEKNIK SEPEDA MOTOR","KETERANGAN":"LULUS"},{"NO":60,"NAMA SISWA":"ZAINI HASYIM","NAMA IBU KANDUNG":"ADE YUNI ARTI","PROGRAM STUDI":"TEKNIK SEPEDA MOTOR","KETERANGAN":"LULUS"}]};
+        
+        const students = rawData["DATA KELULUSAN"];
+        let audioCtx = null;
+        let melodyInterval = null;
+
+        const quotes = [
+            "Masa depan adalah milik mereka yang percaya pada keindahan mimpi mereka.",
+            "Kesuksesan bukanlah akhir, keberanian untuk melanjutkanlah yang terpenting.",
+            "Pendidikan adalah paspor menuju masa depan, karena hari esok milik mereka yang mempersiapkannya hari ini.",
+            "Percayalah pada dirimu sendiri dan semua kemampuanmu.",
+            "Tiga tahun penuh perjuangan kini berbuah manis. Teruslah berkarya!"
+        ];
+
+        // System cleaning for name variations
+        function cleanName(name) {
+            if (!name) return "";
+            return name.toUpperCase()
+                .replace(/ALMARHUMAH/g, "")
+                .replace(/ALMARHUM/g, "")
+                .replace(/ALM/g, "")
+                .replace(/MENINGGAL/g, "")
+                .replace(/SUDAH/g, "")
+                .replace(/[.,]/g, " ")
+                .replace(/\s+/g, " ")
+                .trim();
+        }
+
+        // Victory Drum Sequence
+        function playVictoryDrums() {
+            if (audioCtx) return; 
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            
+            function createDrumHit(type, time, volume, decay, freq) {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                
+                osc.type = type === 'cymbal' ? 'square' : 'triangle';
+                osc.frequency.setValueAtTime(freq || 150, time);
+                if (type === 'drum') osc.frequency.exponentialRampToValueAtTime(40, time + decay);
+                
+                gain.gain.setValueAtTime(volume, time);
+                gain.gain.exponentialRampToValueAtTime(0.01, time + decay);
+                
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(time);
+                osc.stop(time + decay);
+            }
+
+            function playPattern() {
+                let now = audioCtx.currentTime;
+                // Snare Drum Roll effect
+                for(let i=0; i<16; i++) {
+                    createDrumHit('drum', now + (i * 0.1), 0.2 + (i*0.02), 0.1, 140 + (i*5));
+                }
+                // Final Crash
+                createDrumHit('drum', now + 1.6, 0.7, 0.6, 75);
+                createDrumHit('cymbal', now + 1.6, 0.4, 1.6, 7000);
+            }
+
+            playPattern();
+            melodyInterval = setInterval(playPattern, 5000);
+        }
+
+        function stopMusic() {
+            if (melodyInterval) clearInterval(melodyInterval);
+            if (audioCtx) {
+                audioCtx.close();
+                audioCtx = null;
+            }
+        }
+
+        function launchCelebration() {
+            const end = Date.now() + 8000;
+            (function frame() {
+                confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#1e40af', '#f97316'] });
+                confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#1e40af', '#f97316'] });
+                if (Date.now() < end) requestAnimationFrame(frame);
+            }());
+        }
+
+        function checkStatus() {
+            const rawInput = document.getElementById('motherName').value;
+            const cleanInput = cleanName(rawInput);
+            const resultArea = document.getElementById('resultArea');
+            
+            if (!cleanInput) {
+                showToast("Masukkan Nama Ibu Kandung");
+                return;
+            }
+
+            const matched = students.filter(s => cleanName(s["NAMA IBU KANDUNG"]) === cleanInput);
+
+            if (matched.length > 0) {
+                renderResults(matched);
+                if (matched.some(s => s.KETERANGAN === "LULUS")) {
+                    playVictoryDrums();
+                    launchCelebration();
+                }
+            } else {
+                renderError();
+            }
+
+            resultArea.classList.remove('hidden');
+            resultArea.scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('searchBox').classList.add('hidden');
+        }
+
+        function renderResults(list) {
+            const resultArea = document.getElementById('resultArea');
+            let content = '';
+
+            list.forEach(data => {
+                const isLulus = data.KETERANGAN === "LULUS";
+                content += `
+                    <div class="bg-white rounded-3xl card-shadow overflow-hidden mb-8 fade-in border border-gray-100">
+                        <div class="${isLulus ? 'bg-blue-800' : 'bg-red-600'} p-10 text-white text-center">
+                            <p class="text-[10px] font-bold uppercase tracking-[0.4em] mb-2 opacity-80">HASIL PENILAIAN AKHIR</p>
+                            <h3 class="text-4xl font-900 italic uppercase">${data.KETERANGAN}</h3>
+                        </div>
+                        
+                        <div class="p-8 md:p-10">
+                            <div class="space-y-4 mb-8">
+                                <div class="bg-gray-50 p-6 rounded-2xl border-l-4 border-blue-800">
+                                    <p class="text-[9px] text-gray-400 uppercase font-800 tracking-widest mb-1">Nama Siswa</p>
+                                    <p class="text-xl font-extrabold text-gray-800">${data["NAMA SISWA"]}</p>
+                                </div>
+                                <div class="bg-gray-50 p-6 rounded-2xl border-l-4 border-orange-500">
+                                    <p class="text-[9px] text-gray-400 uppercase font-800 tracking-widest mb-1">Program Keahlian</p>
+                                    <p class="text-lg font-bold text-gray-700">${data["PROGRAM STUDI"]}</p>
+                                </div>
+                            </div>
+
+                            <div class="quote-box p-6 rounded-2xl mb-8 italic">
+                                <p class="text-sm text-gray-600 leading-relaxed font-medium">
+                                    "${quotes[Math.floor(Math.random() * quotes.length)]}"
+                                </p>
+                            </div>
+
+                            <div class="bg-blue-50 p-6 rounded-2xl border border-blue-100 mb-8">
+                                <h4 class="font-extrabold text-blue-900 text-xs uppercase mb-4 flex items-center gap-2">
+                                    <i class="fas fa-info-circle"></i> Informasi Administrasi Kelulusan
+                                </h4>
+                                <p class="text-[11px] text-blue-800 font-bold mb-3">Sehubungan dengan proses administrasi kelulusan, kami sampaikan beberapa hal berikut:</p>
+                                <ul class="space-y-3 text-[11px] text-gray-700 font-medium">
+                                    <li class="flex gap-2">
+                                        <i class="fas fa-check-circle text-blue-500 mt-1"></i>
+                                        <span>Pengambilan Surat Keterangan Lulus (SKL) akan diinformasikan lebih lanjut oleh pihak sekolah.</span>
+                                    </li>
+                                    <li class="flex gap-2">
+                                        <i class="fas fa-check-circle text-blue-500 mt-1"></i>
+                                        <span>Peserta didik diwajibkan berpakaian seragam sekolah saat datang ke sekolah untuk keperluan administrasi kelulusan.</span>
+                                    </li>
+                                    <li class="flex gap-2">
+                                        <i class="fas fa-check-circle text-blue-500 mt-1"></i>
+                                        <span>Seluruh siswa diharapkan untuk memantau informasi terbaru melalui grup wali kelas maupun kanal resmi sekolah.</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <button onclick="resetForm()" class="w-full bg-gray-100 text-gray-500 py-4 rounded-xl font-bold hover:bg-gray-200 transition-all text-xs uppercase tracking-widest">
+                                Periksa Nama Lain
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            resultArea.innerHTML = content;
+        }
+
+        function renderError() {
+            const resultArea = document.getElementById('resultArea');
+            resultArea.innerHTML = `
+                <div class="bg-white rounded-3xl card-shadow p-12 text-center border-t-8 border-red-500 fade-in">
+                    <div class="w-16 h-16 bg-red-50 text-red-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-exclamation-triangle text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-900 text-gray-800 mb-2">Verifikasi Gagal</h3>
+                    <p class="text-xs text-gray-500 mb-8">Data tidak ditemukan. Silakan cek kembali ejaan nama ibu kandung yang dimasukkan.</p>
+                    <button onclick="resetForm()" class="bg-gray-100 text-gray-600 px-10 py-4 rounded-xl font-bold hover:bg-gray-200 transition-all text-xs uppercase">COBA LAGI</button>
+                </div>
+            `;
+        }
+
+        function resetForm() {
+            stopMusic();
+            document.getElementById('motherName').value = '';
+            document.getElementById('resultArea').classList.add('hidden');
+            document.getElementById('searchBox').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showToast(msg) {
+            const t = document.createElement('div');
+            t.className = 'fixed top-6 left-1/2 -translate-x-1/2 bg-gray-900 text-white px-8 py-4 rounded-full shadow-2xl z-50 text-xs font-bold';
+            t.innerText = msg;
+            document.body.appendChild(t);
+            setTimeout(() => t.remove(), 3000);
+        }
+    </script>
+</body>
+</html>
